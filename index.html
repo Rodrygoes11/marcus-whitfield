@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcus J. Whitfield — Premium Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F9F6F0;
+    --warm-white: #FDFBF8;
+    --charcoal: #1C1C1E;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --muted: #6B6560;
+    --border: rgba(0,0,0,0.08);
+    --card-bg: #FFFFFF;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 0.5px; color: var(--charcoal); }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--charcoal); color: white !important; padding: 10px 22px; border-radius: 2px; font-size: 12px !important; letter-spacing: 1.2px !important; }
+  .nav-cta:hover { background: var(--gold) !important; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; overflow: hidden; }
+
+  .hero-left {
+    background: var(--charcoal);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(201,168,76,0.15); border-radius: 50%;
+  }
+
+  .hero-left::after {
+    content: ''; position: absolute; bottom: -80px; left: -40px;
+    width: 220px; height: 220px;
+    border: 1px solid rgba(201,168,76,0.1); border-radius: 50%;
+  }
+
+  .hero-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; font-weight: 500; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 56px; line-height: 1.1; color: #FFFFFF; margin-bottom: 24px; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.55); max-width: 380px; margin-bottom: 48px; font-weight: 300; }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary { background: var(--gold); color: var(--charcoal); padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; border: none; cursor: pointer; border-radius: 2px; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.7); padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.8px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; border-radius: 2px; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats { display: flex; gap: 40px; margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 32px; color: white; display: block; }
+  .stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 4px; display: block; }
+
+  .hero-right { background: #E8E4DC; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; }
+
+  .prop-card-img { background-size: cover; background-position: center; position: relative; overflow: hidden; cursor: pointer; }
+  .prop-card-img:first-child { grid-row: 1 / 3; }
+
+  .prop-card-img .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background 0.3s; display: flex; align-items: flex-end; padding: 20px; }
+  .prop-card-img:hover .overlay { background: rgba(0,0,0,0.35); }
+
+  .prop-tag { background: var(--gold); color: var(--charcoal); font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 1px; opacity: 0; transition: opacity 0.3s; }
+  .prop-card-img:hover .prop-tag { opacity: 1; }
+
+  .img-1 { background: linear-gradient(160deg, #2C3E50 0%, #3D5A73 40%, #4A7A8A 100%); }
+  .img-2 { background: linear-gradient(140deg, #8B7355 0%, #A08A6A 50%, #C4A882 100%); }
+  .img-3 { background: linear-gradient(120deg, #4A5568 0%, #718096 60%, #8B9BB0 100%); }
+
+  .section { padding: 80px 48px; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .section-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1.2; }
+  .section-link { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+  .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+  .listing-card { background: var(--card-bg); cursor: pointer; transition: transform 0.25s; position: relative; overflow: hidden; }
+  .listing-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+  .listing-img { height: 220px; position: relative; overflow: hidden; }
+  .listing-img-bg { width: 100%; height: 100%; transition: transform 0.4s; }
+  .listing-card:hover .listing-img-bg { transform: scale(1.04); }
+
+  .listing-badge { position: absolute; top: 16px; left: 16px; background: var(--charcoal); color: white; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 10px; }
+  .listing-badge.new { background: var(--gold); color: var(--charcoal); }
+
+  .listing-body { padding: 24px; }
+  .listing-price { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .listing-address { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+  .listing-specs { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .spec { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .spec-icon { color: var(--gold); font-size: 14px; }
+
+  .agent-section { background: var(--charcoal); padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .agent-photo { width: 100%; aspect-ratio: 3/4; background: linear-gradient(160deg, #2A3444 0%, #3D5168 40%, #4A6280 100%); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .person-svg { position: absolute; bottom: 0; }
+
+  .agent-photo-wrap { position: relative; }
+  .agent-badge { position: absolute; bottom: -20px; right: -20px; background: var(--gold); width: 100px; height: 100px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .agent-badge-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--charcoal); line-height: 1; }
+  .agent-badge-label { font-size: 9px; color: var(--charcoal); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  .agent-info .section-tag { color: var(--gold); }
+  .agent-name { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.1; color: white; margin-bottom: 8px; }
+  .agent-title-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 32px; }
+  .agent-bio { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.55); font-weight: 300; max-width: 440px; margin-bottom: 40px; }
+
+  .agent-credentials { display: flex; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .credential { display: flex; align-items: center; gap: 8px; }
+  .cred-icon { width: 32px; height: 32px; background: rgba(201,168,76,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .cred-text { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  .testimonials { background: var(--warm-white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .testimonial-card { background: var(--card-bg); padding: 32px; border: 1px solid var(--border); border-radius: 2px; }
+  .quote-mark { font-family: 'Playfair Display', serif; font-size: 64px; color: var(--gold-light); line-height: 0.5; margin-bottom: 20px; display: block; }
+  .testimonial-text { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-style: italic; }
+  .testimonial-author { font-size: 13px; font-weight: 500; }
+  .testimonial-loc { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+  .stars { color: var(--gold); font-size: 12px; margin-bottom: 16px; letter-spacing: 2px; }
+
+  .contact-section { background: var(--cream); padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-title { font-family: 'Playfair Display', serif; font-size: 38px; line-height: 1.2; margin-bottom: 16px; }
+  .contact-sub { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+
+  .contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .contact-detail-icon { width: 36px; height: 36px; background: var(--charcoal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; flex-shrink: 0; }
+  .contact-detail-text { font-size: 14px; color: var(--muted); }
+
+  .chatbot-widget { background: white; border-radius: 4px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.06); }
+
+  .chat-header { background: var(--charcoal); padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .chat-avatar { width: 36px; height: 36px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 14px; color: var(--charcoal); font-weight: 700; }
+  .chat-agent-name { font-size: 13px; font-weight: 500; color: white; }
+  .chat-status { font-size: 11px; color: rgba(255,255,255,0.4); display: flex; align-items: center; gap: 4px; }
+  .online-dot { width: 6px; height: 6px; background: #4CAF50; border-radius: 50%; }
+
+  .chat-messages { height: 260px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #FAFAFA; }
+  .msg { max-width: 80%; }
+  .msg-bot { align-self: flex-start; }
+  .msg-user { align-self: flex-end; }
+  .msg-bubble { padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+  .msg-bot .msg-bubble { background: white; border: 1px solid var(--border); color: var(--charcoal); border-radius: 2px 12px 12px 12px; }
+  .msg-user .msg-bubble { background: var(--charcoal); color: white; border-radius: 12px 2px 12px 12px; }
+  .msg-time { font-size: 10px; color: var(--muted); margin-top: 4px; padding: 0 4px; }
+
+  .chat-quick-replies { display: flex; gap: 8px; padding: 12px 20px; flex-wrap: wrap; border-top: 1px solid var(--border); background: white; }
+  .quick-reply { font-size: 11px; padding: 6px 12px; border: 1px solid var(--gold-light); color: var(--muted); border-radius: 20px; cursor: pointer; transition: all 0.2s; background: white; }
+  .quick-reply:hover { background: var(--gold); color: var(--charcoal); border-color: var(--gold); }
+
+  .chat-input-row { display: flex; border-top: 1px solid var(--border); }
+  .chat-input { flex: 1; padding: 14px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; border: none; outline: none; color: var(--charcoal); background: white; }
+  .chat-input::placeholder { color: #B0AAAA; }
+  .chat-send { background: var(--gold); color: var(--charcoal); border: none; padding: 14px 20px; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; font-family: 'DM Sans', sans-serif; }
+  .chat-send:hover { background: var(--charcoal); color: white; }
+
+  footer { background: #111; padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: white; }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.5px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 11px; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; }
+  .footer-links a:hover { color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { height: 300px; }
+    .hero-title { font-size: 40px; }
+    .section, .testimonials { padding: 60px 24px; }
+    .listings-grid { grid-template-columns: 1fr; }
+    .agent-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Whitfield <span>&</span> Associates</div>
+  <ul class="nav-links">
+    <li><a href="#">Listings</a></li>
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left fade-up">
+    <p class="hero-eyebrow">Premium Real Estate · Washington DC Metro</p>
+    <h1 class="hero-title">Find Your<br><em>Perfect</em><br>Address.</h1>
+    <p class="hero-subtitle">With 14 years navigating the DC metro market, I help buyers and sellers achieve outcomes that exceed expectations — every single time.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">View Listings</button>
+      <button class="btn-outline">How I Work</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">$2.4B</span><span class="stat-label">In Sales</span></div>
+      <div><span class="stat-num">340+</span><span class="stat-label">Homes Sold</span></div>
+      <div><span class="stat-num">14yr</span><span class="stat-label">Experience</span></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="prop-card-img img-1" style="grid-row: 1/3">
+      <svg width="100%" height="100%" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="160" width="220" height="280" fill="rgba(255,255,255,0.06)" rx="2"/>
+        <polygon points="40,160 150,80 260,160" fill="rgba(255,255,255,0.08)"/>
+        <rect x="70" y="200" width="50" height="40" fill="rgba(201,168,76,0.35)" rx="1"/>
+        <rect x="180" y="200" width="50" height="40" fill="rgba(201,168,76,0.35)" rx="1"/>
+        <rect x="70" y="270" width="50" height="40" fill="rgba(201,168,76,0.2)" rx="1"/>
+        <rect x="180" y="270" width="50" height="40" fill="rgba(255,255,255,0.15)" rx="1"/>
+        <rect x="120" y="350" width="60" height="90" fill="rgba(201,168,76,0.5)" rx="2"/>
+        <circle cx="170" cy="395" r="4" fill="rgba(255,255,255,0.6)"/>
+        <rect x="0" y="438" width="300" height="62" fill="rgba(0,0,0,0.2)"/>
+        <circle cx="30" cy="390" r="22" fill="rgba(60,90,60,0.4)"/>
+        <rect x="27" y="390" width="6" height="50" fill="rgba(40,25,10,0.4)"/>
+        <circle cx="270" cy="385" r="18" fill="rgba(60,90,60,0.35)"/>
+        <rect x="267" y="385" width="6" height="53" fill="rgba(40,25,10,0.4)"/>
+        <rect x="20" y="440" width="120" height="42" fill="rgba(201,168,76,0.9)" rx="1"/>
+        <text x="30" y="457" font-size="9" fill="#1C1C1E" font-family="sans-serif" letter-spacing="1">FOR SALE</text>
+        <text x="30" y="473" font-size="13" fill="#1C1C1E" font-family="serif" font-weight="700">$1,240,000</text>
+      </svg>
+      <div class="overlay"><span class="prop-tag">Featured</span></div>
+    </div>
+
+    <div class="prop-card-img img-2">
+      <svg width="100%" height="100%" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="80" width="240" height="140" fill="rgba(255,255,255,0.06)" rx="2"/>
+        <polygon points="30,80 150,30 270,80" fill="rgba(255,255,255,0.1)"/>
+        <rect x="50" y="105" width="45" height="35" fill="rgba(201,168,76,0.3)" rx="1"/>
+        <rect x="205" y="105" width="45" height="35" fill="rgba(255,255,255,0.2)" rx="1"/>
+        <rect x="115" y="140" width="70" height="80" fill="rgba(201,168,76,0.4)" rx="1"/>
+        <circle cx="175" cy="180" r="3" fill="rgba(255,255,255,0.5)"/>
+        <rect x="0" y="215" width="300" height="25" fill="rgba(0,0,0,0.15)"/>
+        <text x="20" y="233" font-size="8" fill="rgba(255,255,255,0.7)" font-family="sans-serif" letter-spacing="1">BETHESDA · $875,000</text>
+      </svg>
+      <div class="overlay"><span class="prop-tag">New</span></div>
+    </div>
+
+    <div class="prop-card-img img-3">
+      <svg width="100%" height="100%" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="40" width="180" height="180" fill="rgba(255,255,255,0.05)" rx="2"/>
+        <rect x="80" y="60" width="28" height="22" fill="rgba(201,168,76,0.4)" rx="1"/>
+        <rect x="120" y="60" width="28" height="22" fill="rgba(255,255,255,0.15)" rx="1"/>
+        <rect x="160" y="60" width="28" height="22" fill="rgba(201,168,76,0.25)" rx="1"/>
+        <rect x="200" y="60" width="28" height="22" fill="rgba(255,255,255,0.2)" rx="1"/>
+        <rect x="80" y="100" width="28" height="22" fill="rgba(255,255,255,0.2)" rx="1"/>
+        <rect x="120" y="100" width="28" height="22" fill="rgba(201,168,76,0.5)" rx="1"/>
+        <rect x="160" y="100" width="28" height="22" fill="rgba(255,255,255,0.15)" rx="1"/>
+        <rect x="200" y="100" width="28" height="22" fill="rgba(201,168,76,0.3)" rx="1"/>
+        <rect x="80" y="140" width="28" height="22" fill="rgba(201,168,76,0.2)" rx="1"/>
+        <rect x="120" y="140" width="28" height="22" fill="rgba(255,255,255,0.2)" rx="1"/>
+        <rect x="160" y="140" width="28" height="22" fill="rgba(201,168,76,0.4)" rx="1"/>
+        <rect x="200" y="140" width="28" height="22" fill="rgba(255,255,255,0.1)" rx="1"/>
+        <rect x="125" y="185" width="50" height="35" fill="rgba(255,255,255,0.08)"/>
+        <rect x="0" y="215" width="300" height="25" fill="rgba(0,0,0,0.2)"/>
+        <text x="20" y="233" font-size="8" fill="rgba(255,255,255,0.6)" font-family="sans-serif" letter-spacing="1">ARLINGTON · $625,000</text>
+      </svg>
+      <div class="overlay"><span class="prop-tag">Just Listed</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">Curated Selection</p>
+      <h2 class="section-title">Featured Properties</h2>
+    </div>
+    <a href="#" class="section-link">View All 48 Listings →</a>
+  </div>
+  <div class="listings-grid">
+    <div class="listing-card">
+      <div class="listing-img">
+        <div class="listing-img-bg" style="background: linear-gradient(140deg, #1a2a3a 0%, #2d4a6a 60%, #3d6a8a 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="200" height="160" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="60" width="160" height="90" fill="rgba(255,255,255,0.05)"/>
+            <polygon points="20,60 100,20 180,60" fill="rgba(255,255,255,0.08)"/>
+            <rect x="35" y="80" width="35" height="28" fill="rgba(201,168,76,0.4)"/>
+            <rect x="130" y="80" width="35" height="28" fill="rgba(201,168,76,0.3)"/>
+            <rect x="80" y="100" width="40" height="50" fill="rgba(201,168,76,0.5)"/>
+          </svg>
+        </div>
+        <span class="listing-badge new">New</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">$1,450,000</div>
+        <div class="listing-address">4820 Foxhall Crescent NW, Washington DC</div>
+        <div class="listing-specs">
+          <span class="spec">⬛ 4 bed</span>
+          <span class="spec">◻ 3.5 bath</span>
+          <span class="spec">▪ 3,200 sqft</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img">
+        <div class="listing-img-bg" style="background: linear-gradient(140deg, #3a2a1a 0%, #6a4a2d 60%, #8a6a3d 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="200" height="160" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="50" width="140" height="100" fill="rgba(255,255,255,0.05)"/>
+            <polygon points="30,50 100,15 170,50" fill="rgba(255,255,255,0.1)"/>
+            <rect x="45" y="70" width="32" height="28" fill="rgba(201,168,76,0.4)"/>
+            <rect x="123" y="70" width="32" height="28" fill="rgba(255,255,255,0.2)"/>
+            <rect x="78" y="100" width="44" height="50" fill="rgba(201,168,76,0.45)"/>
+            <circle cx="114" cy="127" r="3.5" fill="rgba(255,255,255,0.5)"/>
+          </svg>
+        </div>
+        <span class="listing-badge">Under Contract</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">$875,000</div>
+        <div class="listing-address">7312 Maple Ridge Dr, Bethesda MD</div>
+        <div class="listing-specs">
+          <span class="spec">⬛ 3 bed</span>
+          <span class="spec">◻ 2 bath</span>
+          <span class="spec">▪ 2,100 sqft</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img">
+        <div class="listing-img-bg" style="background: linear-gradient(140deg, #1a2a1a 0%, #2a4a3a 60%, #3a6a5a 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="200" height="160" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="40" width="120" height="110" fill="rgba(255,255,255,0.05)"/>
+            <rect x="55" y="58" width="22" height="18" fill="rgba(201,168,76,0.45)"/>
+            <rect x="88" y="58" width="22" height="18" fill="rgba(255,255,255,0.2)"/>
+            <rect x="121" y="58" width="22" height="18" fill="rgba(201,168,76,0.3)"/>
+            <rect x="55" y="90" width="22" height="18" fill="rgba(255,255,255,0.2)"/>
+            <rect x="88" y="90" width="22" height="18" fill="rgba(201,168,76,0.5)"/>
+            <rect x="121" y="90" width="22" height="18" fill="rgba(255,255,255,0.15)"/>
+            <rect x="80" y="118" width="40" height="32" fill="rgba(201,168,76,0.35)"/>
+          </svg>
+        </div>
+        <span class="listing-badge new">Price Drop</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">$624,900</div>
+        <div class="listing-address">2105 Clarendon Blvd #8B, Arlington VA</div>
+        <div class="listing-specs">
+          <span class="spec">⬛ 2 bed</span>
+          <span class="spec">◻ 2 bath</span>
+          <span class="spec">▪ 1,380 sqft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agent-section">
+  <div class="agent-photo-wrap">
+    <div class="agent-photo">
+      <svg class="person-svg" width="320" height="380" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80,380 L80,200 C80,170 110,155 160,150 C210,155 240,170 240,200 L240,380Z" fill="rgba(15,25,40,0.85)"/>
+        <path d="M140,155 L160,175 L180,155 L175,200 L160,220 L145,200Z" fill="rgba(255,255,255,0.15)"/>
+        <path d="M158,175 L163,175 L165,230 L160,240 L155,230Z" fill="rgba(201,168,76,0.6)"/>
+        <path d="M140,155 L120,180 L148,200" fill="rgba(20,30,45,0.9)"/>
+        <path d="M180,155 L200,180 L172,200" fill="rgba(20,30,45,0.9)"/>
+        <ellipse cx="160" cy="105" rx="42" ry="50" fill="#8B6E52"/>
+        <path d="M118,90 C118,65 140,55 160,55 C180,55 202,65 202,90 C202,75 192,60 160,58 C128,60 118,75 118,90Z" fill="#1A1209"/>
+        <ellipse cx="146" cy="100" rx="6" ry="7" fill="#7A5D45"/>
+        <ellipse cx="174" cy="100" rx="6" ry="7" fill="#7A5D45"/>
+        <ellipse cx="146" cy="99" rx="3.5" ry="4" fill="#2A1A0A"/>
+        <ellipse cx="174" cy="99" rx="3.5" ry="4" fill="#2A1A0A"/>
+        <path d="M148,118 C152,124 168,124 172,118" fill="none" stroke="#5A3A25" stroke-width="2" stroke-linecap="round"/>
+        <rect x="148" y="280" width="10" height="6" rx="1" fill="rgba(201,168,76,0.5)"/>
+        <path d="M80,200 L55,300 L80,305 L100,220Z" fill="rgba(15,25,40,0.85)"/>
+        <path d="M240,200 L265,300 L240,305 L220,220Z" fill="rgba(15,25,40,0.85)"/>
+        <ellipse cx="60" cy="310" rx="14" ry="12" fill="#8B6E52"/>
+        <ellipse cx="260" cy="310" rx="14" ry="12" fill="#8B6E52"/>
+      </svg>
+    </div>
+    <div class="agent-badge">
+      <span class="agent-badge-num">#1</span>
+      <span class="agent-badge-label">DC Metro</span>
+    </div>
+  </div>
+
+  <div class="agent-info">
+    <p class="section-tag">Your Trusted Partner</p>
+    <h2 class="agent-name">Marcus J.<br>Whitfield</h2>
+    <p class="agent-title-label">Licensed Realtor · Certified Luxury Specialist</p>
+    <p class="agent-bio">I've spent 14 years building relationships, not just closing deals. Whether you're buying your first home or selling a multi-million dollar estate, I bring the same relentless commitment to getting you the outcome you deserve.</p>
+    <div class="agent-credentials">
+      <div class="credential"><div class="cred-icon">🏆</div><span class="cred-text">Top 1% Nationally</span></div>
+      <div class="credential"><div class="cred-icon">✅</div><span class="cred-text">CLS Certified</span></div>
+      <div class="credential"><div class="cred-icon">📍</div><span class="cred-text">DC / MD / VA</span></div>
+    </div>
+    <button class="btn-primary" style="color: #1C1C1E;">Schedule a Free Consultation</button>
+  </div>
+</section>
+
+<section class="section testimonials">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">Client Stories</p>
+      <h2 class="section-title">What My Clients Say</h2>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Marcus sold our home in 6 days — above asking price. His knowledge of the market is unmatched. We couldn't imagine working with anyone else.</p>
+      <div class="testimonial-author">Jennifer & David Kim</div>
+      <div class="testimonial-loc">Sold in Chevy Chase, MD</div>
+    </div>
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">As first-time buyers in a brutal market, Marcus was a steady hand the entire way. He found us our dream home under budget. Absolute professional.</p>
+      <div class="testimonial-author">Andre Washington</div>
+      <div class="testimonial-loc">Purchased in Arlington, VA</div>
+    </div>
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">I've bought and sold 4 properties with Marcus over the years. His instincts for timing the market are genuinely remarkable. He's earned my trust completely.</p>
+      <div class="testimonial-author">Patricia Moore</div>
+      <div class="testimonial-loc">Repeat Client · Georgetown</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div>
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="contact-title">Let's Find Your Next Home Together</h2>
+    <p class="contact-sub">Ready to buy, sell, or just explore your options? Reach out anytime — I'm always available to talk.</p>
+    <div class="contact-detail"><div class="contact-detail-icon">📞</div><span class="contact-detail-text">(202) 555-0184</span></div>
+    <div class="contact-detail"><div class="contact-detail-icon">✉️</div><span class="contact-detail-text">marcus@whitfieldassociates.com</span></div>
+    <div class="contact-detail"><div class="contact-detail-icon">📍</div><span class="contact-detail-text">1875 Connecticut Ave NW, Suite 400, Washington DC 20009</span></div>
+  </div>
+
+  <div>
+    <p class="section-tag" style="margin-bottom: 16px;">AI Assistant — Available 24/7</p>
+    <div class="chatbot-widget">
+      <div class="chat-header">
+        <div class="chat-avatar">MW</div>
+        <div>
+          <div class="chat-agent-name">Marcus's AI Assistant</div>
+          <div class="chat-status"><span class="online-dot"></span> Online now</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-bot">
+          <div class="msg-bubble">Hi! I'm Marcus's AI assistant. I can help you explore listings, answer questions about the buying process, or connect you with Marcus directly. How can I help?</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+      <div class="chat-quick-replies">
+        <button class="quick-reply" onclick="sendQuick('I\'m looking to buy a home in DC')">I want to buy</button>
+        <button class="quick-reply" onclick="sendQuick('I\'d like to sell my property')">I want to sell</button>
+        <button class="quick-reply" onclick="sendQuick('What are homes selling for in Bethesda?')">Market prices</button>
+        <button class="quick-reply" onclick="sendQuick('I\'d like to book a call with Marcus')">Book a call</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMsg()">
+        <button class="chat-send" onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Whitfield <span>&</span> Associates</div>
+  <div class="footer-copy">© 2026 Whitfield & Associates. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Licensing</a>
+  </div>
+</footer>
+
+<script>
+const responses = {
+  buy: "Great! Marcus specializes in helping buyers navigate the DC metro market. Would you like to see current listings, or would you prefer to schedule a free buyer consultation with Marcus?",
+  sell: "Excellent! Marcus's listings typically sell in under 14 days at or above asking price. I can arrange a free home valuation — what's your property address?",
+  price: "The DC metro market remains competitive. Bethesda single-family homes are averaging $950K–$1.3M right now. Would you like a detailed market report for a specific neighborhood?",
+  book: "I'd love to connect you with Marcus! He has availability this week for 30-minute consultations. Shall I note your contact info so his team can reach out?",
+  default: "That's a great question! Marcus would be the best person to give you a detailed answer on that. Would you like me to have him reach out to you directly?"
+};
+
+function getBotResponse(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('buy') || m.includes('looking')) return responses.buy;
+  if (m.includes('sell')) return responses.sell;
+  if (m.includes('price') || m.includes('selling') || m.includes('market') || m.includes('worth')) return responses.price;
+  if (m.includes('book') || m.includes('call') || m.includes('schedule') || m.includes('appointment')) return responses.book;
+  return responses.default;
+}
+
+function appendMsg(text, isUser) {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+  div.innerHTML = '<div class="msg-bubble">' + text + '</div><div class="msg-time">Just now</div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  appendMsg(text, true);
+  input.value = '';
+  setTimeout(() => appendMsg(getBotResponse(text), false), 800);
+}
+
+function sendQuick(msg) {
+  appendMsg(msg, true);
+  setTimeout(() => appendMsg(getBotResponse(msg), false), 800);
+}
+</script>
+</body>
+</html>
